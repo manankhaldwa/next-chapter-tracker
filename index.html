@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163d35"><meta name="description" content="An offline career study planner with a learning roadmap, weekly check-ins and a manual job tracker.">
+  <title>Next Chapter · Study tracker</title>
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css">
+  <script src="./curriculum.js" defer></script><script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="sidebar">
+ <a class="brand" href="#dashboard"><span class="brand-icon">↗</span><span>Next Chapter<small>YOUR CAREER, IN PROGRESS</small></span></a>
+ <nav aria-label="Main navigation"><a href="#dashboard">◫ <span>Overview</span></a><a href="#plan">✓ <span>Weekly plan</span></a><a href="#roadmap">⌁ <span>Learning roadmap</span></a><a href="#jobs">▤ <span>Jobs & companies</span></a><a href="#checkin">◎ <span>Weekly check-in</span></a><a href="#data">⇄ <span>Backup & settings</span></a></nav>
+ <div class="sidebar-note"><span class="eyebrow">THE LONG GAME</span><p>A little more capable.<br>A little more consistent.</p><small>Set a pace you can sustain.</small></div>
+ <div class="local-status"><span class="dot"></span> Progress saved in this browser</div>
+</aside>
+<div class="shell"><header class="topbar"><span>PERSONAL LEARNING WORKSPACE</span><span id="save-status" role="status">Local-first</span></header><main id="main" tabindex="-1"></main><footer>Built for steady progress, not perfect streaks. <span>Manual job research and weekly check-ins.</span></footer></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="editor" aria-labelledby="dialog-title"><form id="editor-form"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" data-close aria-label="Close dialog">×</button></div><div id="editor-fields"></div><div class="dialog-actions"><button type="button" data-close class="secondary">Cancel</button><button type="submit" class="primary">Save changes</button></div></form></dialog>
+<script>if ('serviceWorker' in navigator && ['http:', 'https:'].includes(location.protocol)) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => { document.getElementById('save-status').textContent = 'Offline setup failed · see README'; })); }</script>
+</body></html>
