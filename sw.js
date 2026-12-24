@@ -1,6 +1,6 @@
 'use strict';
 // Bump this version whenever app-shell files change.
-const CACHE='next-chapter-pages-shell-v1';
+const CACHE='next-chapter-pages-shell-v5';
 const FILES=['./','./index.html','./styles.css','./curriculum.js','./app.js','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png'];
 const cacheName=CACHE+'-'+self.registration.scope;
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(FILES))));
